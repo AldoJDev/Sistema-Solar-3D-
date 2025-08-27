@@ -1,151 +1,68 @@
-# Sistema Solar 3D
+# Sistema Solar 3D Interativo
 
-Um projeto interativo de simulação do sistema solar desenvolvido em Unity, apresentando os planetas em suas órbitas com rotação e translação realistas.
+Um projeto de simulação de um sistema solar em 3D desenvolvido em Unity, focado na exploração interativa. Os usuários podem navegar pelos planetas, observar suas órbitas e desfrutar de uma trilha sonora única para cada corpo celeste.
 
-## 🌟 Características
+## 🚀 Funcionalidades Principais
 
-- **Visualização 3D completa** do sistema solar com todos os planetas
-- **Órbitas realistas** baseadas nas proporções astronômicas
-- **Rotação e translação** dos planetas com velocidades proporcionais
-- **Texturas detalhadas** para cada planeta
-- **Controles de câmera** para exploração livre do espaço
-- **Interface interativa** com informações dos planetas
-- **Iluminação dinâmica** simulando a luz solar
+- **Visualização 3D Realista**: Modelos e texturas detalhadas dos planetas do nosso sistema solar.
+- **Órbitas Planetárias**: Simulação precisa dos movimentos de translação dos planetas ao redor do Sol.
+- **Câmera Interativa**: A câmera foca dinamicamente no planeta clicado, permitindo uma inspeção mais próxima.
+- **Trilha Sonora Exclusiva**: Cada planeta possui sua própria música ambiente, que é reproduzida ao ser selecionado, criando uma experiência auditiva única.
+- **Imersão**: Projetado para proporcionar uma experiência educativa e relaxante na exploração espacial.
 
-## 🎮 Controles
+## 🕹️ Como Usar
 
-- **Mouse**: Rotacionar a câmera ao redor do sistema
-- **Scroll do Mouse**: Zoom in/out
-- **WASD**: Movimentar a câmera
-- **Clique nos planetas**: Visualizar informações detalhadas
-- **Espaço**: Pausar/retomar a simulação
-- **R**: Resetar posição da câmera
+### Pré-requisitos
+- Unity Hub (versão 2022.3.x LTS ou superior recomendada)
+- Computador com capacidade para rodar aplicativos Unity 3D.
+
+### Instalando e Rodando o Projeto
+
+1. **Clone o Repositório:**
+   ```bash
+   git clone https://github.com/AldoJDev/Sistema-Solar-3D-.git
+   ```
+
+2. **Abra no Unity:**
+   - Abra o Unity Hub.
+   - Clique em Add e navegue até a pasta onde você clonou o projeto.
+   - Selecione a pasta raiz do projeto (aquela que contém as pastas Assets, ProjectSettings, etc.).
+   - O Unity Hub irá abrir o projeto na versão do Unity que ele foi criado (ou solicitará que você instale a versão correta).
+
+3. **Explore o Sistema Solar:**
+   - No Unity Editor, abra a cena principal (geralmente localizada em `Assets/Scenes/MainScene.unity`).
+   - Pressione o botão Play no editor para iniciar a simulação.
+   - Clique em qualquer planeta para que a câmera se aproxime e foque nele, e para que sua música ambiente comece a tocar.
+   - Clique em outros planetas para mudar o foco e a música.
 
 ## 🛠️ Tecnologias Utilizadas
 
-- **Unity 2022.3 LTS** ou superior
-- **C#** para scripts de controle
-- **Universal Render Pipeline (URP)** para renderização otimizada
-- **ProBuilder** para modelagem de objetos espaciais
-- **Cinemachine** para controle de câmeras suaves
+- **Unity 3D**: Motor de jogo principal.
+- **C#**: Linguagem de programação para os scripts.
 
-## 📋 Requisitos do Sistema
+## 📜 Estrutura dos Scripts Principais
 
-### Mínimos
-- Unity 2021.3 ou superior
-- 4GB RAM
-- Placa de vídeo com suporte a DirectX 11
-- 2GB de espaço em disco
+Os scripts C# são a base da interatividade do projeto:
 
-### Recomendados
-- Unity 2022.3 LTS
-- 8GB RAM
-- Placa de vídeo dedicada
-- 4GB de espaço em disco
+- **LookAtTarget.cs**: Controla a rotação da câmera para sempre apontar para um target específico (o planeta selecionado).
+- **ChangeLookAtTarget.cs**: Anexado a cada planeta, este script detecta cliques do mouse. Ao ser clicado, ele define o planeta atual como o novo target da câmera e gerencia a reprodução da música.
+- **RotateAround.cs**: Gerencia o movimento de translação dos planetas ao redor de um ponto central (normalmente o Sol), com uma velocidade configurável.
+- **PlanetAudioController.cs**: Componente adicionado a cada planeta. Gerencia o AudioSource individual de cada planeta, reproduzindo ou parando sua música específica sob demanda.
 
-## 🚀 Como Executar
 
-1. Clone este repositório:
-```bash
-git clone https://github.com/seu-usuario/sistema-solar-3d.git
-```
+## 🤝 Contribuições
 
-2. Abra o projeto no Unity Hub
+Contribuições são bem-vindas! Se você quiser melhorar este projeto:
 
-3. Certifique-se de ter a versão correta do Unity instalada
+1. Faça um fork do projeto.
+2. Crie uma nova branch (`git checkout -b feature/IncrivelNovaFuncionalidade`).
+3. Faça suas alterações e commit (`git commit -m 'Adiciona funcionalidade incrível'`).
+4. Envie suas alterações para o fork (`git push origin feature/IncrivelNovaFuncionalidade`).
+5. Abra um Pull Request.
 
-4. Abra a cena principal: `Assets/Scenes/SolarSystem.unity`
+## 📄 Licença
 
-5. Clique em Play para iniciar a simulação
-
-## 📁 Estrutura do Projeto
-
-```
-Assets/
-├── Scripts/
-│   ├── PlanetController.cs
-│   ├── CameraController.cs
-│   ├── OrbitController.cs
-│   └── UIManager.cs
-├── Materials/
-│   ├── Planets/
-│   └── Space/
-├── Textures/
-│   ├── Earth.jpg
-│   ├── Mars.jpg
-│   └── ...
-├── Scenes/
-│   └── SolarSystem.unity
-├── Prefabs/
-│   └── Planets/
-└── Audio/
-    └── SpaceAmbience.mp3
-```
-
-## 🎯 Funcionalidades Principais
-
-### Sistema de Órbitas
-- Cada planeta segue sua órbita elíptica específica
-- Velocidades orbitais proporcionais à realidade
-- Inclinações orbitais precisas
-
-### Informações Educativas
-- Dados científicos de cada planeta
-- Comparação de tamanhos e distâncias
-- Fatos interessantes sobre o sistema solar
-
-### Controles de Simulação
-- Aceleração/desaceleração do tempo
-- Pausa da simulação
-- Modo de câmera livre e focada
-
-## 🔧 Personalização
-
-Para modificar as características dos planetas, edite os ScriptableObjects em:
-`Assets/Data/PlanetData/`
-
-Para ajustar as órbitas, modifique os parâmetros em:
-`Assets/Scripts/OrbitController.cs`
-
-## 🐛 Problemas Conhecidos
-
-- Performance pode ser afetada em dispositivos mais antigos
-- Algumas texturas podem demorar para carregar na primeira execução
-
-## 📈 Próximas Atualizações
-
-- [ ] Adição de luas para os planetas
-- [ ] Sistema de asteroides
-- [ ] Modo VR
-- [ ] Sons espaciais interativos
-- [ ] Trails das órbitas planetárias
-
-## 🤝 Contribuição
-
-Contribuições são bem-vindas! Sinta-se à vontade para:
-
-1. Fazer fork do projeto
-2. Criar uma branch para sua feature (`git checkout -b feature/AmazingFeature`)
-3. Commit suas mudanças (`git commit -m 'Add some AmazingFeature'`)
-4. Push para a branch (`git push origin feature/AmazingFeature`)
-5. Abrir um Pull Request
-
-## 📝 Licença
-
-Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
-
-## 👨‍💻 Autor
-
-**Seu Nome**
-- GitHub: [@seu-usuario](https://github.com/seu-usuario)
-- LinkedIn: [Seu Perfil](https://linkedin.com/in/seu-perfil)
-
-## 🙏 Agradecimentos
-
-- Texturas planetárias: NASA/JPL
-- Modelos 3D: Unity Asset Store
-- Inspiração: Amor pela astronomia e educação
+Este projeto está licenciado sob a Licença MIT - veja o arquivo LICENSE para detalhes.
 
 ---
 
-⭐ Se este projeto te ajudou, considere dar uma estrela no repositório!
